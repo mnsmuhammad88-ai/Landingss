@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>A Personal Note — Muhammad</title>
+
+  <!-- ═══════════════════════════════════════════════
+       SEO & OPEN GRAPH META TAGS
+  ═══════════════════════════════════════════════ -->
+  <meta name="description" content="A heartfelt personal message from Muhammad." />
+  <meta property="og:title" content="A Personal Note" />
+  <meta property="og:description" content="A heartfelt personal message." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- ═══════════════════════════════════════════════
+       GOOGLE FONTS — Premium Genshin-style typography
+  ═══════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       CSS VARIABLES — Genshin Night Palette
+    ═══════════════════════════════════════════════ */
+    :root {
+      --deep-space:   #04060f;
+      --midnight:     #080d1e;
+      --navy:         #0d1433;
+      --indigo:       #141b3d;
+      --sky-deep:     #0a1628;
+      --star-white:   #e8eeff;
+      --star-gold:    #ffd87a;
+      --star-blue:    #a8c8ff;
+      --neon-teal:    #5ce8d4;
+      --neon-purple:  #b06fff;
+      --neon-gold:    #f5c842;
+      --glass-bg:     rgba(10, 18, 50, 0.55);
+      --glass-border: rgba(168, 200, 255, 0.18);
+      --text-main:    #dce8ff;
+      --text-dim:     #8499cc;
+      --glow-blue:    rgba(100, 160, 255, 0.35);
+      --glow-gold:    rgba(245, 200, 66, 0.3);
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--deep-space);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ═══════════════════════════════════════════════
+       CANVAS — Full-screen star background
+    ═══════════════════════════════════════════════ */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════════════
+       VIGNETTE OVERLAY
+    ═══════════════════════════════════════════════ */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center,
+        transparent 40%,
+        rgba(4, 6, 15, 0.55) 75%,
+        rgba(4, 6, 15, 0.85) 100%
+      );
+    }
+
+    /* ═══════════════════════════════════════════════
+       AMBIENT LIGHT BLOBS (Genshin-style colored glows)
+    ═══════════════════════════════════════════════ */
+    .ambient {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 1;
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+    }
+    .ambient-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(30, 60, 180, 0.22) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      animation-duration: 20s;
+    }
+    .ambient-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(140, 60, 255, 0.18) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      animation-duration: 25s; animation-delay: -8s;
+    }
+    .ambient-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(92, 232, 212, 0.12) 0%, transparent 70%);
+      top: 40%; left: 60%;
+      animation-duration: 30s; animation-delay: -15s;
+    }
+    @keyframes ambientDrift {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(40px, 30px) scale(1.1); }
+      100% { transform: translate(-20px, 50px) scale(0.95); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       DECORATIVE — Genshin UI corner ornaments
+    ═══════════════════════════════════════════════ */
+    .corner-ornament {
+      position: fixed;
+      width: 120px; height: 120px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.35;
+    }
+    .corner-ornament svg { width: 100%; height: 100%; }
+    .co-tl { top: 0; left: 0; }
+    .co-tr { top: 0; right: 0; transform: scaleX(-1); }
+    .co-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .co-br { bottom: 0; right: 0; transform: scale(-1,-1); }
+
+    /* ═══════════════════════════════════════════════
+       HORIZONTAL DECORATIVE LINES (Genshin UI feel)
+    ═══════════════════════════════════════════════ */
+    .ui-line {
+      position: fixed;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(168, 200, 255, 0.08) 20%,
+        rgba(168, 200, 255, 0.25) 50%,
+        rgba(168, 200, 255, 0.08) 80%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+    .ui-line-top    { top: 60px; }
+    .ui-line-bottom { bottom: 60px; }
+
+    /* ═══════════════════════════════════════════════
+       MAIN LAYOUT
+    ═══════════════════════════════════════════════ */
+    #app {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       INTRO SCREEN
+    ═══════════════════════════════════════════════ */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--deep-space);
+      transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1),
+                  visibility 1.6s;
+    }
+    #intro-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-emblem {
+      width: 90px; height: 90px;
+      margin-bottom: 28px;
+      animation: emblemFloat 4s ease-in-out infinite,
+                 introFadeIn 1.8s ease both;
+    }
+    @keyframes emblemFloat {
+      0%, 100% { transform: translateY(0) scale(1);       filter: drop-shadow(0 0 14px rgba(255,0,119,0.55)); }
+      50%       { transform: translateY(-10px) scale(1.07); filter: drop-shadow(0 0 30px rgba(255,0,119,0.9)) drop-shadow(0 0 55px rgba(176,111,255,0.4)); }
+    }
+
+    .intro-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--star-white);
+      text-shadow: 0 0 30px var(--glow-blue), 0 0 60px rgba(100, 160, 255, 0.2);
+      animation: introFadeIn 2s ease 0.3s both;
+      text-align: center;
+    }
+    .intro-subtitle {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      margin-top: 10px;
+      animation: introFadeIn 2s ease 0.7s both;
+    }
+
+    .intro-divider {
+      width: 200px;
+      height: 1px;
+      margin: 28px auto;
+      background: linear-gradient(90deg,
+        transparent, var(--neon-teal), var(--star-gold), var(--neon-teal), transparent
+      );
+      animation: introFadeIn 2s ease 1s both, dividerGlow 3s ease-in-out infinite;
+    }
+    @keyframes dividerGlow {
+      0%, 100% { opacity: 0.6; }
+      50%       { opacity: 1; box-shadow: 0 0 12px var(--neon-teal); }
+    }
+
+    /* Open Letter Button — Genshin-style */
+    #open-btn {
+      position: relative;
+      margin-top: 10px;
+      padding: 14px 44px;
+      background: transparent;
+      border: 1px solid rgba(168, 200, 255, 0.4);
+      color: var(--star-white);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      animation: introFadeIn 2s ease 1.3s both;
+      clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+    }
+    #open-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(92, 232, 212, 0.08) 0%,
+        rgba(100, 160, 255, 0.12) 50%,
+        rgba(176, 111, 255, 0.08) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    #open-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: -100%;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-teal), transparent);
+      animation: btnSweep 2.5s ease-in-out infinite 1.5s;
+    }
+    @keyframes btnSweep {
+      0%   { left: -100%; }
+      100% { left: 200%; }
+    }
+    #open-btn:hover {
+      border-color: var(--neon-teal);
+      color: var(--neon-teal);
+      box-shadow: 0 0 20px rgba(92, 232, 212, 0.25), inset 0 0 20px rgba(92, 232, 212, 0.05);
+      letter-spacing: 0.28em;
+    }
+    #open-btn:hover::before { opacity: 1; }
+
+    /* Corner accents on button */
+    #open-btn .bc {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-color: var(--neon-teal);
+      border-style: solid;
+      transition: all 0.4s;
+    }
+    #open-btn .bc-tl { top: 3px; left: 3px;  border-width: 1px 0 0 1px; }
+    #open-btn .bc-tr { top: 3px; right: 3px; border-width: 1px 1px 0 0; }
+    #open-btn .bc-bl { bottom: 3px; left: 3px;  border-width: 0 0 1px 1px; }
+    #open-btn .bc-br { bottom: 3px; right: 3px; border-width: 0 1px 1px 0; }
+
+    @keyframes introFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       LETTER SCREEN
+    ═══════════════════════════════════════════════ */
+    #letter-screen {
+      width: 100%;
+      max-width: 820px;
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    #letter-screen.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* ═══════════════════════════════════════════════
+       GLASS CARD — Genshin-style pane
+    ═══════════════════════════════════════════════ */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px;
+      padding: clamp(32px, 6vw, 64px) clamp(24px, 6vw, 60px);
+      box-shadow:
+        0 0 0 1px rgba(168, 200, 255, 0.06),
+        0 24px 80px rgba(4, 6, 15, 0.7),
+        0 0 60px rgba(30, 60, 180, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    /* Top shimmer reflection */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18) 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0.18) 70%,
+        transparent
+      );
+    }
+    /* Bottom inner glow */
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(0deg, rgba(92, 232, 212, 0.04), transparent);
+      pointer-events: none;
+    }
+
+    /* Card corner ornaments */
+    .card-corner {
+      position: absolute;
+      width: 24px; height: 24px;
+      pointer-events: none;
+    }
+    .card-corner::before,
+    .card-corner::after {
+      content: '';
+      position: absolute;
+      background: var(--neon-teal);
+    }
+    .card-corner::before { width: 100%; height: 1px; top: 0; left: 0; }
+    .card-corner::after  { width: 1px; height: 100%; top: 0; left: 0; }
+    .cc-tl { top: 12px; left: 12px; opacity: 0.6; }
+    .cc-tr { top: 12px; right: 12px; transform: scaleX(-1); opacity: 0.6; }
+    .cc-bl { bottom: 12px; left: 12px; transform: scaleY(-1); opacity: 0.6; }
+    .cc-br { bottom: 12px; right: 12px; transform: scale(-1,-1); opacity: 0.6; }
+
+    /* ═══════════════════════════════════════════════
+       LETTER HEADER
+    ═══════════════════════════════════════════════ */
+    .letter-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .letter-icon {
+      display: block;
+      margin: 0 auto 16px;
+      width: 56px; height: 56px;
+      opacity: 0.9;
+      filter: drop-shadow(0 0 12px var(--neon-teal));
+      animation: iconPulse 4s ease-in-out infinite;
+    }
+    @keyframes iconPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px var(--neon-teal)); }
+      50%       { filter: drop-shadow(0 0 24px var(--neon-teal)) drop-shadow(0 0 40px rgba(92,232,212,0.3)); }
+    }
+
+    .letter-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      font-weight: 400;
+      color: var(--star-white);
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 20px var(--glow-blue), 0 0 40px rgba(100,160,255,0.15);
+      line-height: 1.3;
+    }
+
+    .letter-title-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .title-diamond {
+      width: 6px; height: 6px;
+      background: var(--star-gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px var(--star-gold);
+      flex-shrink: 0;
+    }
+    .title-line {
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,200,66,0.5), transparent);
+    }
+    .letter-by {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--star-gold);
+      letter-spacing: 0.1em;
+      opacity: 0.9;
+    }
+
+    /* ═══════════════════════════════════════════════
+       TYPEWRITER TEXT AREA
+    ═══════════════════════════════════════════════ */
+    #letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      font-weight: 300;
+      line-height: 2;
+      color: var(--text-main);
+      min-height: 200px;
+    }
+
+    #letter-body p {
+      margin-bottom: 1.5em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #letter-body p.visible {
+      opacity: 1;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--neon-teal);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blink 0.85s step-end infinite;
+      box-shadow: 0 0 6px var(--neon-teal);
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Signature styling */
+    .letter-signature {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--star-gold);
+      text-shadow: 0 0 12px var(--glow-gold);
+    }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER DIVIDER & SEAL
+    ═══════════════════════════════════════════════ */
+    .letter-footer {
+      margin-top: 40px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .letter-footer.visible { opacity: 1; }
+
+    .footer-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .footer-line hr {
+      flex: 1;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,200,255,0.25), transparent);
+    }
+    .footer-star {
+      font-size: 1rem;
+      color: var(--star-gold);
+      text-shadow: 0 0 8px var(--star-gold);
+      animation: starRotate 8s linear infinite;
+    }
+    @keyframes starRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .footer-quote {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* ═══════════════════════════════════════════════
+       AUDIO PLAYER — Genshin-style minimal
+    ═══════════════════════════════════════════════ */
+    #audio-panel {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(8, 13, 30, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 200, 255, 0.15);
+      border-radius: 2px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+    }
+    #audio-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .audio-label {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    #play-pause-btn {
+      width: 32px; height: 32px;
+      background: transparent;
+      border: 1px solid rgba(92, 232, 212, 0.4);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      color: var(--neon-teal);
+      flex-shrink: 0;
+    }
+    #play-pause-btn:hover {
+      border-color: var(--neon-teal);
+      background: rgba(92, 232, 212, 0.1);
+      box-shadow: 0 0 12px rgba(92, 232, 212, 0.3);
+    }
+    #play-pause-btn svg { width: 14px; height: 14px; }
+
+    #volume-slider {
+      -webkit-appearance: none;
+      width: 70px;
+      height: 2px;
+      background: rgba(168, 200, 255, 0.2);
+      outline: none;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    #volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--neon-teal);
+      box-shadow: 0 0 6px var(--neon-teal);
+      cursor: pointer;
+    }
+
+    .audio-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 18px;
+    }
+    .audio-bar {
+      width: 2px;
+      background: var(--neon-teal);
+      border-radius: 1px;
+      animation: barAnim 0.8s ease-in-out infinite alternate;
+      opacity: 0.5;
+    }
+    .audio-bar:nth-child(1) { height: 6px;  animation-delay: 0s;    animation-duration: 0.9s; }
+    .audio-bar:nth-child(2) { height: 14px; animation-delay: 0.15s; animation-duration: 0.7s; }
+    .audio-bar:nth-child(3) { height: 10px; animation-delay: 0.3s;  animation-duration: 1.1s; }
+    .audio-bar:nth-child(4) { height: 18px; animation-delay: 0.1s;  animation-duration: 0.85s; }
+    .audio-bar:nth-child(5) { height: 8px;  animation-delay: 0.4s;  animation-duration: 0.95s; }
+    @keyframes barAnim {
+      from { transform: scaleY(0.3); }
+      to   { transform: scaleY(1); }
+    }
+    .audio-bars.paused .audio-bar {
+      animation-play-state: paused;
+      opacity: 0.25;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SCROLL INDICATOR (Genshin-style)
+    ═══════════════════════════════════════════════ */
+    .scroll-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.8s;
+      pointer-events: none;
+    }
+    .scroll-hint.visible { opacity: 0.6; }
+    .scroll-hint-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(180deg, transparent, var(--neon-teal));
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: scaleY(1); opacity: 0.6; }
+      50%       { transform: scaleY(0.5); opacity: 0.2; }
+    }
+    .scroll-hint-text {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.7rem;
+      color: var(--neon-teal);
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESPONSIVE TWEAKS
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 600px) {
+      .corner-ornament { width: 70px; height: 70px; }
+      .ui-line-top    { top: 40px; }
+      .ui-line-bottom { bottom: 40px; }
+      #audio-panel { bottom: 12px; right: 12px; padding: 8px 12px; gap: 8px; }
+      #volume-slider { width: 50px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       CANVAS — Stars, particles, shooting stars
+  ══════════════════════════════════════════ -->
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- Vignette overlay -->
+  <div class="vignette"></div>
+
+  <!-- Ambient glow blobs -->
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+  <div class="ambient ambient-3"></div>
+
+  <!-- UI decorative lines -->
+  <div class="ui-line ui-line-top"></div>
+  <div class="ui-line ui-line-bottom"></div>
+
+  <!-- Corner ornaments (Genshin-style SVG) -->
+  <div class="corner-ornament co-tl">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L50 4" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L4 50" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L28 4 L4 28" fill="rgba(92,232,212,0.08)" stroke="none"/>
+      <circle cx="4" cy="4" r="2.5" fill="#5ce8d4" opacity="0.9"/>
+      <path d="M14 4 L14 14 L4 14" stroke="#5ce8d4" stroke-width="0.6" opacity="0.4"/>
+      <path d="M50 4 L70 4" stroke="#a8c8ff" stroke-width="0.6" opacity="0.3" stroke-dasharray="3 4"/>
+      <path d="M4 50 L4 70" stroke="#a8c8ff" stroke-width="0.6" opacity="0.3" stroke-dasharray="3 4"/>
+    </svg>
+  </div>
+  <div class="corner-ornament co-tr">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L50 4" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L4 50" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L28 4 L4 28" fill="rgba(92,232,212,0.08)" stroke="none"/>
+      <circle cx="4" cy="4" r="2.5" fill="#5ce8d4" opacity="0.9"/>
+      <path d="M14 4 L14 14 L4 14" stroke="#5ce8d4" stroke-width="0.6" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="corner-ornament co-bl">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L50 4" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L4 50" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L28 4 L4 28" fill="rgba(92,232,212,0.08)" stroke="none"/>
+      <circle cx="4" cy="4" r="2.5" fill="#5ce8d4" opacity="0.9"/>
+    </svg>
+  </div>
+  <div class="corner-ornament co-br">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L50 4" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L4 50" stroke="#5ce8d4" stroke-width="1.2" opacity="0.7"/>
+      <path d="M4 4 L28 4 L4 28" fill="rgba(92,232,212,0.08)" stroke="none"/>
+      <circle cx="4" cy="4" r="2.5" fill="#5ce8d4" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       INTRO SCREEN
+  ══════════════════════════════════════════ -->
+  <div id="intro-screen">
+    <!-- SVG emblem — Heart / Love -->
+    <svg class="intro-emblem" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer rotating dashed ring -->
+      <circle cx="45" cy="45" r="42" stroke="#b06fff" stroke-width="0.8"
+              stroke-dasharray="4 3" opacity="0.35"
+              style="transform-origin:45px 45px; animation: starRotate 18s linear infinite"/>
+      <!-- Inner soft ring -->
+      <circle cx="45" cy="45" r="33" stroke="rgba(255,120,180,0.2)" stroke-width="0.7"/>
+      <!-- Glow backdrop circle -->
+      <circle cx="45" cy="48" r="22" fill="rgba(220,60,120,0.10)"/>
+      <!-- Heart shape — scaled to fit well inside the rings -->
+      <path d="M45 62
+               C45 62 24 50 24 36
+               C24 27 31 22 38 22
+               C41.5 22 44 24.5 45 26.5
+               C46 24.5 48.5 22 52 22
+               C59 22 66 27 66 36
+               C66 50 45 62 45 62 Z"
+            fill="rgba(210,60,110,0.22)"
+            stroke="#ff0077"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+            opacity="0.95"/>
+      <!-- Inner highlight -->
+      <path d="M34 30 C31 32 29 37 30 42"
+            stroke="rgba(255,180,210,0.5)" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Sparkle dots — tucked inside the outer ring -->
+      <circle cx="28" cy="30" r="1.1" fill="#ff0077" opacity="0.6"/>
+      <circle cx="62" cy="30" r="1.1" fill="#ff0077" opacity="0.6"/>
+      <circle cx="45" cy="16" r="1"   fill="#ffd87a" opacity="0.7"/>
+      <circle cx="18" cy="45" r="0.9" fill="#b06fff" opacity="0.6"/>
+      <circle cx="72" cy="45" r="0.9" fill="#b06fff" opacity="0.6"/>
+      <circle cx="31" cy="66" r="1"   fill="#ff0077" opacity="0.4"/>
+      <circle cx="59" cy="66" r="1"   fill="#ff0077" opacity="0.4"/>
+    </svg>
+
+    <div class="intro-title">A Personal Note</div>
+    <div class="intro-subtitle">A message from the heart</div>
+    <div class="intro-divider"></div>
+
+    <button id="open-btn" onclick="openLetter()">
+      <span class="bc bc-tl"></span>
+      <span class="bc bc-tr"></span>
+      <span class="bc bc-bl"></span>
+      <span class="bc bc-br"></span>
+      OPEN LETTER
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MAIN APP — Letter
+  ══════════════════════════════════════════ -->
+  <div id="app">
+    <div id="letter-screen">
+      <div class="glass-card">
+        <!-- Card corner ornaments -->
+        <div class="card-corner cc-tl"></div>
+        <div class="card-corner cc-tr"></div>
+        <div class="card-corner cc-bl"></div>
+        <div class="card-corner cc-br"></div>
+
+        <!-- Letter Header -->
+        <div class="letter-header">
+          <svg class="letter-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="14" width="44" height="32" rx="2" stroke="#5ce8d4" stroke-width="1.2" fill="rgba(92,232,212,0.06)"/>
+            <path d="M6 16 L28 30 L50 16" stroke="#5ce8d4" stroke-width="1.2"/>
+            <path d="M6 46 L20 32" stroke="#5ce8d4" stroke-width="0.8" opacity="0.5"/>
+            <path d="M50 46 L36 32" stroke="#5ce8d4" stroke-width="0.8" opacity="0.5"/>
+          </svg>
+
+          <div class="letter-title">A Personal Note</div>
+
+          <div class="letter-title-line">
+            <div class="title-line"></div>
+            <div class="title-diamond"></div>
+            <div class="letter-by">From Muhammad</div>
+            <div class="title-diamond"></div>
+            <div class="title-line"></div>
+          </div>
+        </div>
+
+        <!-- Letter Body — Typewriter fills this -->
+        <div id="letter-body"></div>
+
+        <!-- Footer -->
+        <div class="letter-footer" id="letter-footer">
+          <div class="footer-line">
+            <hr/><span class="footer-star">✦</span><hr/>
+          </div>
+          <div class="footer-quote">
+            May peace be upon you, wherever this finds you.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" id="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <div class="scroll-hint-text">scroll</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       AUDIO PANEL
+  ══════════════════════════════════════════ -->
+  <div id="audio-panel">
+    <div class="audio-bars" id="audio-bars">
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+    </div>
+    <div class="audio-label">Ambient</div>
+    <button id="play-pause-btn" onclick="toggleAudio()" title="Play / Pause">
+      <!-- Play icon (default) -->
+      <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5,3 19,12 5,21"/>
+      </svg>
+      <!-- Pause icon (hidden) -->
+      <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+        <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+      </svg>
+    </button>
+    <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7"
+           oninput="setVolume(this.value)" title="Volume" />
+    <audio id="bg-audio" loop>
+      <source src="assets/violin.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+  /* ═══════════════════════════════════════════════
+     COSMOS CANVAS — Stars, particles, shooting stars
+  ═══════════════════════════════════════════════ */
+  (function () {
+    const canvas = document.getElementById('cosmos-canvas');
+    const ctx    = canvas.getContext('2d');
+
+    let W, H, stars = [], particles = [], shootingStars = [], mouseX = 0, mouseY = 0;
+
+    // Resize
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', () => { resize(); initStars(); });
+    resize();
+
+    // ─── Stars ───────────────────────────────────
+    function initStars() {
+      stars = [];
+      const count = Math.min(Math.floor(W * H / 3500), 320);
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.6 + 0.3,
+          baseAlpha: Math.random() * 0.7 + 0.2,
+          alpha: 0,
+          twinkleSpeed: Math.random() * 0.015 + 0.005,
+          twinkleOffset: Math.random() * Math.PI * 2,
+          color: pickStarColor(),
+          drift: { x: (Math.random() - 0.5) * 0.06, y: (Math.random() - 0.5) * 0.04 },
+        });
+      }
+    }
+    function pickStarColor() {
+      const p = Math.random();
+      if (p < 0.55) return '#dce8ff';
+      if (p < 0.75) return '#c8d8ff';
+      if (p < 0.88) return '#ffd87a';
+      return '#5ce8d4';
+    }
+
+    // ─── Floating Particles ───────────────────────
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 55; i++) {
+        particles.push(spawnParticle());
+      }
+    }
+    function spawnParticle() {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.8 + 0.4,
+        alpha: Math.random() * 0.35 + 0.05,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -(Math.random() * 0.35 + 0.1),
+        life: 1,
+        decay: Math.random() * 0.0012 + 0.0004,
+        color: Math.random() < 0.6 ? '#a8c8ff' : '#5ce8d4',
+      };
+    }
+
+    // ─── Shooting Stars ───────────────────────────
+    let lastShoot = 0;
+    function maybeShoot(now) {
+      if (now - lastShoot > 3500 + Math.random() * 5000) {
+        lastShoot = now;
+        shootingStars.push({
+          x: Math.random() * W * 0.7,
+          y: Math.random() * H * 0.4,
+          len: 140 + Math.random() * 180,
+          speed: 12 + Math.random() * 10,
+          angle: Math.PI / 5 + (Math.random() - 0.5) * 0.4,
+          alpha: 1,
+          trail: [],
+          active: true,
+        });
+      }
+    }
+
+    // ─── Milky Way band ───────────────────────────
+    function drawMilkyWay() {
+      const grad = ctx.createLinearGradient(0, H * 0.1, W, H * 0.7);
+      grad.addColorStop(0, 'rgba(30, 50, 120, 0)');
+      grad.addColorStop(0.35, 'rgba(20, 35, 90, 0.06)');
+      grad.addColorStop(0.5, 'rgba(40, 60, 130, 0.09)');
+      grad.addColorStop(0.65, 'rgba(20, 35, 90, 0.06)');
+      grad.addColorStop(1, 'rgba(30, 50, 120, 0)');
+      ctx.fillStyle = grad;
+      ctx.save();
+      ctx.rotate(-0.22);
+      ctx.fillRect(-200, -200, W + 400, H + 400);
+      ctx.restore();
+    }
+
+    // ─── Parallax offset ──────────────────────────
+    function parallaxOffset(depth) {
+      const cx = mouseX - W / 2;
+      const cy = mouseY - H / 2;
+      return { x: cx * depth * 0.018, y: cy * depth * 0.014 };
+    }
+
+    // ─── Main draw loop ───────────────────────────
+    let frame = 0;
+    function draw(now) {
+      requestAnimationFrame(draw);
+      frame++;
+
+      // Background gradient
+      const bg = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H));
+      bg.addColorStop(0, '#0d1433');
+      bg.addColorStop(0.5, '#080d1e');
+      bg.addColorStop(1, '#04060f');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      drawMilkyWay();
+
+      // ── Stars
+      for (const s of stars) {
+        s.twinkleOffset += s.twinkleSpeed;
+        s.alpha = s.baseAlpha * (0.55 + 0.45 * Math.sin(s.twinkleOffset));
+        s.x += s.drift.x;
+        s.y += s.drift.y;
+        if (s.x < 0) s.x = W; if (s.x > W) s.x = 0;
+        if (s.y < 0) s.y = H; if (s.y > H) s.y = 0;
+
+        const p = parallaxOffset(s.r / 1.8);
+        const px = s.x + p.x, py = s.y + p.y;
+
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = s.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Glow for brighter stars
+        if (s.r > 1.2) {
+          const glow = ctx.createRadialGradient(px, py, 0, px, py, s.r * 4);
+          glow.addColorStop(0, s.color.replace(')', ', 0.3)').replace('#', 'rgba(') || 'rgba(220,232,255,0.3)');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.beginPath();
+          ctx.arc(px, py, s.r * 4, 0, Math.PI * 2);
+          ctx.fillStyle = glow;
+          ctx.globalAlpha = s.alpha * 0.5;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // ── Floating particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y < -10) {
+          particles[i] = spawnParticle();
+          particles[i].y = H + 5;
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha * p.life;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // ── Shooting stars
+      maybeShoot(now);
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        s.x += Math.cos(s.angle) * s.speed;
+        s.y += Math.sin(s.angle) * s.speed;
+        s.trail.push({ x: s.x, y: s.y, a: s.alpha });
+        if (s.trail.length > 22) s.trail.shift();
+        s.alpha -= 0.028;
+        if (s.alpha <= 0) { shootingStars.splice(i, 1); continue; }
+
+        // Draw trail
+        for (let t = 0; t < s.trail.length; t++) {
+          const seg = s.trail[t];
+          const prog = t / s.trail.length;
+          ctx.beginPath();
+          ctx.arc(seg.x, seg.y, 1.2 * prog, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(200, 230, 255, ${seg.a * prog * 0.6})`;
+          ctx.fill();
+        }
+
+        // Head
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    initStars();
+    initParticles();
+    requestAnimationFrame(draw);
+
+    // Track mouse for parallax
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+  })();
+
+  /* ═══════════════════════════════════════════════
+     LETTER CONTENT — Paragraphs for typewriter
+  ═══════════════════════════════════════════════ */
+  const LETTER_PARAGRAPHS = [
+    { text: "Dear Brother or Sister,", class: "" },
+    { text: "Please accept my sincere greetings and affection.", class: "" },
+    { text: "As you read this message, you may be going through either a good time or a difficult one. Regardless of our circumstances, we should always remain grateful to our Lord for His countless blessings.", class: "" },
+    { text: "For quite some time, I had been trying to step away from the online world, but I repeatedly found myself trapped in a cycle that was negatively affecting my daily life. After much effort, I have finally decided to completely withdraw from social media and online activities.", class: "" },
+    { text: "At this stage of life, I realize that a significant amount of time has already been lost. Therefore, I wish to dedicate the time I have ahead to what truly matters: faith, personal growth, career, and family. My goal is to live a simpler and more meaningful life, away from unnecessary distractions.", class: "" },
+    { text: "Over the years, many memories may have connected us through different chapters of life. If any of my words, actions, or posts have ever caused you discomfort or hurt, I sincerely ask for your forgiveness.", class: "" },
+    { text: "Please keep me in your prayers, and if I leave this world before we meet again, I humbly request that you remember me in your duas.", class: "" },
+    { text: "Sincerely,\nMuhammad", class: "letter-signature" },
+  ];
+
+  /* ═══════════════════════════════════════════════
+     STATE
+  ═══════════════════════════════════════════════ */
+  let typingActive = false;
+  let currentPara = 0;
+  let currentChar = 0;
+  let cursorEl    = null;
+  let paraEls     = [];
+
+  /* ═══════════════════════════════════════════════
+     OPEN LETTER
+  ═══════════════════════════════════════════════ */
+  function openLetter() {
+    const intro  = document.getElementById('intro-screen');
+    const screen = document.getElementById('letter-screen');
+    const hint   = document.getElementById('scroll-hint');
+
+    intro.classList.add('fade-out');
+    setTimeout(() => {
+      screen.classList.add('visible');
+      hint.classList.add('visible');
+      startAudio();
+      startTypewriter();
+    }, 1000);
+  }
+
+  /* ═══════════════════════════════════════════════
+     TYPEWRITER ENGINE — Genshin-style
+  ═══════════════════════════════════════════════ */
+  function startTypewriter() {
+    if (typingActive) return;
+    typingActive = true;
+
+    const body = document.getElementById('letter-body');
+    body.innerHTML = '';
+    paraEls = [];
+
+    // Pre-create paragraph elements
+    LETTER_PARAGRAPHS.forEach((para, idx) => {
+      const p = document.createElement('p');
+      if (para.class) p.className = para.class;
+      body.appendChild(p);
+      paraEls.push(p);
+    });
+
+    // Create cursor
+    cursorEl = document.createElement('span');
+    cursorEl.className = 'typewriter-cursor';
+
+    typeNextChar();
+  }
+
+  function typeNextChar() {
+    if (currentPara >= LETTER_PARAGRAPHS.length) {
+      // Typing done
+      if (cursorEl && cursorEl.parentNode) cursorEl.parentNode.removeChild(cursorEl);
+      document.getElementById('letter-footer').classList.add('visible');
+      document.getElementById('audio-panel').classList.add('visible');
+      return;
+    }
+
+    const paraData = LETTER_PARAGRAPHS[currentPara];
+    const paraEl   = paraEls[currentPara];
+    const fullText = paraData.text;
+
+    paraEl.classList.add('visible');
+
+    if (currentChar === 0) {
+      // Attach cursor to this paragraph
+      paraEl.appendChild(cursorEl);
+    }
+
+    if (currentChar < fullText.length) {
+      const ch = fullText[currentChar];
+
+      // Remove cursor, insert char, re-add cursor
+      if (cursorEl.parentNode) cursorEl.parentNode.removeChild(cursorEl);
+
+      if (ch === '\n') {
+        paraEl.appendChild(document.createElement('br'));
+      } else {
+        paraEl.appendChild(document.createTextNode(ch));
+      }
+      paraEl.appendChild(cursorEl);
+
+      currentChar++;
+
+      // Typing speed: punctuation pauses longer (cinematic feel)
+      let delay = 28;
+      if ('.,!?;:'.includes(ch)) delay = 260 + Math.random() * 120;
+      else if (ch === ' ')       delay = 18 + Math.random() * 8;
+      else if (ch === '\n')      delay = 180;
+      else                       delay = 22 + Math.random() * 18;
+
+      setTimeout(typeNextChar, delay);
+    } else {
+      // Paragraph done, pause before next
+      currentChar = 0;
+      currentPara++;
+      setTimeout(typeNextChar, 480);
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     AUDIO ENGINE — Smooth fade-in
+  ═══════════════════════════════════════════════ */
+  const audio   = document.getElementById('bg-audio');
+  const volSlider = document.getElementById('volume-slider');
+  let targetVol = parseFloat(volSlider.value);
+  let currentVol = 0;
+  let isPlaying = false;
+  let fadeInterval = null;
+
+  audio.volume = 0;
+
+  function startAudio() {
+    audio.volume = 0;
+    currentVol = 0;
+    audio.play().then(() => {
+      isPlaying = true;
+      updatePlayIcon();
+      fadeIn();
+    }).catch(() => {
+      // Autoplay blocked; panel will still show
+      document.getElementById('audio-panel').classList.add('visible');
+    });
+  }
+
+  function fadeIn() {
+    clearInterval(fadeInterval);
+    fadeInterval = setInterval(() => {
+      currentVol = Math.min(currentVol + 0.02, targetVol);
+      audio.volume = currentVol;
+      if (currentVol >= targetVol) clearInterval(fadeInterval);
+    }, 80);
+  }
+
+  function toggleAudio() {
+    if (isPlaying) {
+      audio.pause();
+      isPlaying = false;
+      document.getElementById('audio-bars').classList.add('paused');
+    } else {
+      audio.play();
+      isPlaying = true;
+      document.getElementById('audio-bars').classList.remove('paused');
+    }
+    updatePlayIcon();
+  }
+
+  function updatePlayIcon() {
+    document.getElementById('icon-play').style.display  = isPlaying ? 'none'  : 'block';
+    document.getElementById('icon-pause').style.display = isPlaying ? 'block' : 'none';
+    document.getElementById('audio-bars').classList.toggle('paused', !isPlaying);
+  }
+
+  function setVolume(v) {
+    targetVol = parseFloat(v);
+    currentVol = targetVol;
+    audio.volume = targetVol;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SCROLL HINT — Hide on scroll
+  ═══════════════════════════════════════════════ */
+  window.addEventListener('scroll', () => {
+    const hint = document.getElementById('scroll-hint');
+    if (window.scrollY > 40) hint.classList.remove('visible');
+  }, { passive: true });
+
+  </script>
+</body>
+</html>
